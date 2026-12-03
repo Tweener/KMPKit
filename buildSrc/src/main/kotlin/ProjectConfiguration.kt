@@ -19,7 +19,7 @@ object ProjectConfiguration {
             const val description = "A Kotlin Multiplatform utility library offering extensions, validators, providers, coroutine tools, and more to enhance KMP development."
             const val group = "io.github.tweener"
             const val packageUrl = "https://github.com/Tweener/KMPKit"
-            const val gitUrl = "github.com:Tweener/KMPKit.git"
+            const val gitUrl = "github.com/Tweener/KMPKit.git"
 
             object Developer {
                 const val id = "Tweener"
