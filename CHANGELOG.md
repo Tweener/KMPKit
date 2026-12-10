@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.16] - December 10, 2026
+- Fix `formatAmount` adding a trailing space when the currency symbol follows the number ("0,58 € " in French, now "0,58 €").
+- Fix `formatAmount` throwing on a formatted amount that holds no digit (an empty string on iOS when formatting fails).
+- Fix `formatAmount` on JVM ignoring a region tag such as "fr-FR" ("€ 1.50", now "1,50 €"), by reading it with `Locale.forLanguageTag` as Android does.
+- `formatAmount` now formats on JS and WasmJS, through the browser's `Intl.NumberFormat`, instead of answering "Not implemented".
+- `formatAmount` now rounds halves away from zero on every platform (2.5 with `showDecimals = false` gives "$3", was "$2" on Android, JVM and iOS).
+- `formatAmount(useAbbreviation = true)` now uses each language's short forms from Unicode CLDR 49 for English, French, Spanish, German, Italian, Portuguese and Dutch, and English for any other language:
+  - English writes "K" for thousands, not "k" ("$1.23K").
+  - The abbreviation always follows the number, with the space CLDR puts before it: "1,23 k €" (was "1,23 € k"), "-1,23 k €" (was "-1,23 €k").
+  - French writes "Md" for billions, German "Mio." and "Mrd." and keeps thousands whole, Spanish counts billions in millions (CLDR's "0000 M ¤").
+  - Negative amounts are abbreviated too (was never).
+- Add the first unit tests for the amount formatter (`commonTest`, `jvmTest`, `webTest`).
+
 ## [1.0.15] - November 9, 2026
 - Update Kotlin to 2.4.21.
 - Update Gradle to 9.5.1.
