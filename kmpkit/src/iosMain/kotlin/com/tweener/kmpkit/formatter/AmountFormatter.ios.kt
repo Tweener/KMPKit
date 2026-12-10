@@ -4,6 +4,7 @@ import platform.Foundation.NSLocale
 import platform.Foundation.NSNumber
 import platform.Foundation.NSNumberFormatter
 import platform.Foundation.NSNumberFormatterCurrencyStyle
+import platform.Foundation.NSNumberFormatterRoundHalfUp
 
 /**
  * @author Vivien Mahe
@@ -17,6 +18,7 @@ internal actual fun getFormattedAmount(value: Double, currency: String, localeLa
         locale = NSLocale(localeLanguage)
         minimumFractionDigits = if (showDecimals) 2u else 0u
         maximumFractionDigits = if (showDecimals) 2u else 0u
+        roundingMode = NSNumberFormatterRoundHalfUp
     }
 
     return currencyFormatter.stringFromNumber(NSNumber(value)) ?: ""

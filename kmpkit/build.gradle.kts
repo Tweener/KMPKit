@@ -63,6 +63,10 @@ kotlin {
             api(libs.kotlin.datetime)
         }
 
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
+
         androidMain.dependencies {
             // Coroutines
             implementation(libs.kotlin.coroutines.android)

@@ -51,7 +51,7 @@ Everything lives in the `com.tweener.kmpkit` package and works on every target, 
 - `CancellableContinuation.resumeIfActive()` and `resumeWithExceptionIfActive()`.
 
 ### Formatting & validation
-- `formatAmount(value, currency, localeLanguage)`: formats an amount for a currency and a locale, with optional decimals and "k", "M" and "B" abbreviations.
+- `formatAmount(value, currency, localeLanguage)`: formats an amount for a currency and a locale, with optional decimals and short amounts in the language's own words ("$1.2K", "1,2 k €", "2,5 Mio. €"), from Unicode CLDR.
 - `EmailAddressValidator().isValid(email)`.
 - `UrlCodec().decode(encodedUrl)`: decodes a URL-encoded string.
 
